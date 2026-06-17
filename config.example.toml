@@ -1,0 +1,67 @@
+# SwitchIt AI Gateway — Example Configuration
+#
+# Copy this file to config.toml and fill in your API keys.
+# Set GEMINI_API_KEY in your environment, or paste the key directly.
+
+[server]
+listen    = "127.0.0.1:3000"   # bind address — change to 0.0.0.0:3000 to expose on LAN
+log_level = "info"             # trace | debug | info | warn | error
+ctl_port  = 3001               # TCP control socket (TUI / CLI tools connect here)
+
+[auth]
+# Leave empty to disable auth (local / trusted-network mode).
+# Add one or more keys to require Bearer token authentication.
+# keys = ["sk-my-secret-key-1", "sk-my-secret-key-2"]
+
+[storage]
+# "none"   — no request logging (recommended for flash storage on STB)
+# "memory" — ring buffer in RAM, lost on restart
+# "jsonl"  — persistent log (appends sequentially to requests.jsonl)
+# "sqlite" — persistent database with auto-pruning (defaults to 7-day retention)
+backend = "none"
+# path = "switchit.db"         # optional: path to DB file or JSONL log file
+# retention_days = 7           # optional: logs older than this are auto-pruned (sqlite only)
+
+# ── Providers ─────────────────────────────────────────────────────────────────
+
+[[providers]]
+name     = "gemini"
+base_url = "https://generativelanguage.googleapis.com"
+api_key  = "${GEMINI_API_KEY}"   # reads from environment variable
+priority = 1
+enabled  = true
+
+# [[providers]]
+# name     = "openai"
+# base_url = "https://agentrouter.org/v1"   # or any LiteLLM, Ollama, OpenRouter endpoint
+# api_key  = "${OPENAI_API_KEY}"
+# priority = 1
+# enabled  = true
+# # Optional: custom request headers (e.g. client/bypass headers)
+# # headers  = { User-Agent = "codex_cli_rs/0.1.0", Originator = "codex_cli_rs" }
+
+# ── Model aliases (optional) ──────────────────────────────────────────────────
+# Map short names to specific upstream models.
+# If no alias matches, the model name is passed through directly.
+
+# [[models]]
+# alias           = "fast"
+# target_provider = "gemini"
+# target_model    = "gemini-2.0-flash-lite"
+
+# [[models]]
+# alias           = "gpt-5"
+# target_provider = "openai"
+# target_model    = "gpt-5.5"
+# prompt_cost     = 0.14        # optional: cost per 1M prompt tokens (in USD)
+# completion_cost = 0.28        # optional: cost per 1M completion tokens (in USD)
+
+# ── Limits ────────────────────────────────────────────────────────────────────
+
+[limits]
+max_retries  = 2    # max upstream retry attempts on failure (0 = no retries)
+timeout_secs = 30   # upstream request timeout
+pool_max_idle = 2   # max idle connections per host (keep low on constrained hardware)
+# daily_budget = 1.00          # optional: daily spend budget limit in USD
+# monthly_budget = 20.00        # optional: monthly spend budget limit in USD
+# usage_file = "usage.json"     # optional: file where daily/monthly spend is tracked

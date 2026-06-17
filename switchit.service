@@ -1,0 +1,16 @@
+[Unit]
+Description=SwitchIt AI Gateway Daemon
+After=network.target
+
+[Service]
+Type=simple
+User=nobody
+Group=nogroup
+WorkingDirectory=/opt/switchit
+ExecStart=/opt/switchit/switchit-daemon --config /etc/switchit/config.toml --log-level info
+Restart=on-failure
+RestartSec=5s
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

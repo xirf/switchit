@@ -1,0 +1,17 @@
+# Rust build artifacts
+/target
+
+# Local configuration containing private keys
+/config.toml
+
+# IDE settings
+.idea/
+.vscode/
+
+# Backup and temp files
+*.rs.bk
+*.log
+*.db
+*.db-shm
+*.db-wal
+*.db-journal

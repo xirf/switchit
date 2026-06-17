@@ -1,0 +1,49 @@
+[package]
+name = "switchit-daemon"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "switchit-daemon"
+path = "src/main.rs"
+
+[dependencies]
+switchit-common = { path = "../switchit-common" }
+
+# HTTP server
+axum = "0.7"
+tower-http = { version = "0.5", features = ["trace"] }
+
+# Async runtime — current_thread saves ~4 MB on STB vs multi-thread
+tokio = { version = "1", features = [
+    "rt",
+    "net",
+    "time",
+    "signal",
+    "sync",
+    "io-util",
+    "macros",
+] }
+
+# HTTP client — rustls-tls is pure-Rust and cross-compilation friendly
+reqwest = { version = "0.12", default-features = false, features = [
+    "rustls-tls",
+    "stream",
+    "json",
+] }
+
+# Async streaming helper
+async-stream = "0.3"
+futures-util = "0.3"
+bytes = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# Serialisation
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling + logging
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
