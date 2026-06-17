@@ -10,7 +10,7 @@ pub async fn query_daemon(
     stream_opt: &mut Option<TcpStream>,
 ) -> Result<(Stats, UsageStats, Vec<RequestLogEntry>), Box<dyn std::error::Error>> {
     if stream_opt.is_none() {
-        let stream = tokio::time::timeout(Duration::from_millis(500), TcpStream::connect(addr)).await??;
+        let stream = tokio::time::timeout(Duration::from_secs(2), TcpStream::connect(addr)).await??;
         *stream_opt = Some(stream);
     }
 
@@ -33,7 +33,7 @@ pub async fn query_daemon(
     // 3. Get logs
     let logs = send_msg(stream, &CtlMessage::GetLogs).await?;
     let logs = match logs {
-        CtlResponse::Logs(l) => l,
+        CtlResponse::Logs { entries } => entries,
         _ => return Err("Unexpected response to GetLogs".into()),
     };
 

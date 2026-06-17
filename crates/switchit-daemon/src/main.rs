@@ -64,11 +64,12 @@ async fn main() -> anyhow::Result<()> {
 
     let listen_addr = config.server.listen.clone();
     let ctl_port = config.server.ctl_port;
+    let ctl_listen = config.server.ctl_listen.clone();
     let timeout_secs = config.limits.timeout_secs;
     let pool_max_idle = config.limits.pool_max_idle;
 
     tracing::info!("Listen:  http://{}", listen_addr);
-    tracing::info!("Control: 127.0.0.1:{}", ctl_port);
+    tracing::info!("Control: {}:{}", ctl_listen, ctl_port);
     tracing::info!("Config:  {}", config_path.display());
 
     let http_client = reqwest::Client::builder()
@@ -91,10 +92,11 @@ async fn main() -> anyhow::Result<()> {
     // Watch config file for changes (polls mtime every 5 s — no extra crate).
     config_watcher::watch(config_path, shared_config);
 
+    let ctl_listen = config.server.ctl_listen.clone();
     // Spawn TCP control socket listener.
     let ctl_state = state.clone();
     tokio::spawn(async move {
-        if let Err(e) = ctl_socket::run(ctl_port, ctl_state).await {
+        if let Err(e) = ctl_socket::run(&ctl_listen, ctl_port, ctl_state).await {
             tracing::warn!("Control socket stopped: {}", e);
         }
     });

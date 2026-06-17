@@ -7,6 +7,7 @@
 listen    = "127.0.0.1:3000"   # bind address — change to 0.0.0.0:3000 to expose on LAN
 log_level = "info"             # trace | debug | info | warn | error
 ctl_port  = 3001               # TCP control socket (TUI / CLI tools connect here)
+# ctl_listen = "127.0.0.1"       # control socket bind address — change to 0.0.0.0 to expose on LAN
 
 [auth]
 # Leave empty to disable auth (local / trusted-network mode).

@@ -4,15 +4,24 @@ use axum::{
     routing::{get, post},
     Router,
 };
-use tower_http::trace::TraceLayer;
+use tower_http::{
+    cors::{Any, CorsLayer},
+    trace::TraceLayer,
+};
 
 use crate::{proxy, AppState};
 
 pub async fn run(listen: String, state: Arc<AppState>) -> anyhow::Result<()> {
+    let cors = CorsLayer::new()
+        .allow_origin(Any)
+        .allow_methods(Any)
+        .allow_headers(Any);
+
     let app = Router::new()
         .route("/v1/chat/completions", post(proxy::chat_completions))
         .route("/v1/models", get(proxy::list_models))
         .route("/health", get(health))
+        .layer(cors)
         .layer(TraceLayer::new_for_http())
         .with_state(state);
 

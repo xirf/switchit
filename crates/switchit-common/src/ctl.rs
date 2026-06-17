@@ -21,7 +21,7 @@ pub enum CtlResponse {
     Ok,
     Stats(Stats),
     Usage(UsageStats),
-    Logs(Vec<RequestLogEntry>),
+    Logs { entries: Vec<RequestLogEntry> },
     Error { message: String },
 }
 

@@ -64,7 +64,7 @@ pub async fn chat_completions(
     if req.is_stream() {
         // ── Streaming path (uses highest priority provider) ──────────────────
         let start_time = std::time::Instant::now();
-        let prompt_char_count: usize = req.messages.iter().map(|m| m.content.as_text().len()).sum();
+        let prompt_char_count: usize = req.messages.iter().map(|m| m.content.as_ref().map(|c| c.as_text()).unwrap_or_default().len()).sum();
         let prompt_tokens = (prompt_char_count as f32 / 3.8).ceil() as u32;
 
         let provider_cfg = providers[0].clone();
@@ -195,7 +195,7 @@ pub async fn chat_completions(
                         if attempt == max_retries || is_non_retryable {
                             // Log the final failure
                             let latency = start_time.elapsed().as_millis() as u64;
-                            let prompt_char_count: usize = req.messages.iter().map(|m| m.content.as_text().len()).sum();
+                            let prompt_char_count: usize = req.messages.iter().map(|m| m.content.as_ref().map(|c| c.as_text()).unwrap_or_default().len()).sum();
                             let prompt_tokens = (prompt_char_count as f32 / 3.8).ceil() as u32;
                             let storage = state.storage.clone();
                             let model = target_model.clone();

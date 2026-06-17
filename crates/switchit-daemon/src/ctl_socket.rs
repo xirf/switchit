@@ -12,14 +12,14 @@ use switchit_common::{
 
 use crate::AppState;
 
-/// Run a TCP control socket on `127.0.0.1:{port}`.
+/// Run a TCP control socket on `{bind_ip}:{port}`.
 ///
 /// Protocol: newline-delimited JSON.
 /// Send:    `{"cmd":"ping"}\n`
 /// Receive: `{"type":"pong"}\n`
-pub async fn run(port: u16, state: Arc<AppState>) -> anyhow::Result<()> {
-    let listener = TcpListener::bind(format!("127.0.0.1:{}", port)).await?;
-    tracing::info!("Control socket listening on 127.0.0.1:{}", port);
+pub async fn run(bind_ip: &str, port: u16, state: Arc<AppState>) -> anyhow::Result<()> {
+    let listener = TcpListener::bind(format!("{}:{}", bind_ip, port)).await?;
+    tracing::info!("Control socket listening on {}:{}", bind_ip, port);
 
     loop {
         let (stream, addr) = listener.accept().await?;
@@ -88,7 +88,7 @@ async fn dispatch(json: &str, state: &Arc<AppState>) -> CtlResponse {
         }
 
         CtlMessage::GetLogs => {
-            CtlResponse::Logs(state.storage.get_logs())
+            CtlResponse::Logs { entries: state.storage.get_logs() }
         }
 
         CtlMessage::Reload => {

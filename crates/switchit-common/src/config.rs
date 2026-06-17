@@ -28,6 +28,8 @@ pub struct ServerConfig {
     /// TCP port for control interface (Windows-compatible, no Unix socket needed)
     #[serde(default = "default_ctl_port")]
     pub ctl_port: u16,
+    #[serde(default = "default_ctl_listen")]
+    pub ctl_listen: String,
 }
 
 impl Default for ServerConfig {
@@ -36,6 +38,7 @@ impl Default for ServerConfig {
             listen: default_listen(),
             log_level: default_log_level(),
             ctl_port: default_ctl_port(),
+            ctl_listen: default_ctl_listen(),
         }
     }
 }
@@ -48,6 +51,9 @@ fn default_log_level() -> String {
 }
 fn default_ctl_port() -> u16 {
     3001
+}
+fn default_ctl_listen() -> String {
+    "127.0.0.1".to_string()
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, Default)]

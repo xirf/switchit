@@ -32,7 +32,7 @@ impl ChatCompletionRequest {
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Message {
     pub role: Role,
-    pub content: MessageContent,
+    pub content: Option<MessageContent>,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, PartialEq)]

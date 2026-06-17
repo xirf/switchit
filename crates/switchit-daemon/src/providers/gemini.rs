@@ -134,7 +134,7 @@ fn build_gemini_request(req: &ChatCompletionRequest) -> GeminiRequest {
     let mut contents: Vec<GeminiContent> = Vec::new();
 
     for msg in &req.messages {
-        let text = msg.content.as_text();
+        let text = msg.content.as_ref().map(|c| c.as_text()).unwrap_or_default();
         match msg.role {
             Role::System => {
                 system_parts.push(text);
@@ -256,7 +256,7 @@ fn gemini_to_openai(resp: GeminiResponse, req_model: &str) -> Result<ChatComplet
                 index: c.index,
                 message: Message {
                     role: Role::Assistant,
-                    content: MessageContent::Text(text),
+                    content: Some(MessageContent::Text(text)),
                 },
                 finish_reason,
             }

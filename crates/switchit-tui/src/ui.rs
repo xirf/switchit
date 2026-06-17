@@ -264,7 +264,7 @@ pub fn draw_ui(
         .style(Style::default().bg(Color::DarkGray))
         .height(1);
 
-    let rows = logs.iter().map(|entry| {
+    let rows = logs.iter().rev().map(|entry| {
         let p_tokens = entry.prompt_tokens.unwrap_or(0);
         let c_tokens = entry.completion_tokens.unwrap_or(0);
 

@@ -120,4 +120,68 @@ curl http://127.0.0.1:3000/v1/chat/completions \
     "model": "deepseek-v4-flash",
     "messages": [{"role": "user", "content": "1+1="}]
   }'
+
+---
+
+## Connecting AI Tools & Editors
+
+SwitchIt exposes a standard OpenAI-compatible API at `http://<IP>:3000/v1` (offering `/v1/chat/completions` and `/v1/models`). This allows you to easily connect it to any AI coding assistant, IDE extension, or CLI tool that supports custom OpenAI endpoints.
+
+### 1. Kilo Code / Cline (VS Code Extensions)
+
+- **Kilo Code / Cline**:
+  1. Open settings in the extension panel.
+  2. Choose **OpenAI Compatible** (or **Custom Provider**) as the API provider.
+  3. Set **Base URL** to `http://10.0.0.15:3000/v1` (replace with your gateway's IP).
+  4. Set **API Key** to `sk-local-key` (or leave blank if auth is disabled in your `config.toml`).
+  5. Select or type your desired model (e.g., `gemini-2.5-flash`).
+
+- **Continue**:
+  Add the following block to your `~/.continue/config.json`:
+  ```json
+  {
+    "models": [
+      {
+        "title": "SwitchIt Gateway",
+        "provider": "openai",
+        "model": "gemini-2.5-flash",
+        "apiBase": "http://10.0.0.15:3000/v1",
+        "apiKey": "sk-local-key"
+      }
+    ]
+  }
+  ```
+
+### 2. Claude Code (Anthropic CLI)
+Claude Code (`claude`) can be configured to point to a custom API proxy or gateway by setting environment variables:
+- **Via environment variables (per-session)**:
+  ```bash
+  export ANTHROPIC_BASE_URL="http://10.0.0.15:3000/v1"
+  export ANTHROPIC_AUTH_TOKEN="sk-local-key"  # (if auth is enabled)
+  claude
+  ```
+- **Via settings file (persistent)** (`~/.claude/settings.json`):
+  ```json
+  {
+    "env": {
+      "ANTHROPIC_BASE_URL": "http://10.0.0.15:3000/v1",
+      "ANTHROPIC_AUTH_TOKEN": "sk-local-key"
+    }
+  }
+  ```
+
+### 3. Aider (CLI Coding Assistant)
+Aider natively supports custom OpenAI-compatible backends:
+```bash
+export OPENAI_API_BASE="http://10.0.0.15:3000/v1"
+export OPENAI_API_KEY="sk-local-key"
+aider --model openai/gemini-2.5-flash
+```
+
+### 4. Gemini CLI / Clients
+If you are using a client or CLI tool that wraps the standard Google Gemini SDK and respects custom endpoints via environment variables:
+```bash
+export GOOGLE_GEMINI_BASE_URL="http://10.0.0.15:3000/v1"
+export GEMINI_API_KEY="sk-local-key"
+```
 ```
