@@ -120,7 +120,7 @@ curl http://127.0.0.1:3000/v1/chat/completions \
     "model": "deepseek-v4-flash",
     "messages": [{"role": "user", "content": "1+1="}]
   }'
-
+```
 ---
 
 ## Connecting AI Tools & Editors

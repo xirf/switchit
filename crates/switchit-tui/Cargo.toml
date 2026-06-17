@@ -31,3 +31,11 @@ serde_json = "1"
 
 # Formatting dates/times
 chrono = "0.4"
+
+# HTTP client for gateway API calls (chat + model list)
+reqwest = { version = "0.12", default-features = false, features = [
+    "rustls-tls",
+    "json",
+    "stream",
+] }
+futures-util = { version = "0.3", default-features = false }

@@ -19,8 +19,7 @@ pub async fn chat(
 ) -> Result<ChatCompletionResponse> {
     match provider_name {
         "gemini" => gemini::chat(client, req, provider_cfg, target_model).await,
-        "openai" => openai::chat(client, req, provider_cfg, target_model).await,
-        other => anyhow::bail!("Unknown provider: '{}'", other),
+        _ => openai::chat(client, req, provider_cfg, target_model).await,
     }
 }
 
@@ -42,12 +41,11 @@ pub fn chat_stream(
             provider_cfg,
             target_model.to_string(),
         )),
-        "openai" => Ok(openai::stream_chat(
+        _ => Ok(openai::stream_chat(
             client.clone(),
             req,
             provider_cfg,
             target_model.to_string(),
         )),
-        other => anyhow::bail!("Unknown provider: '{}'", other),
     }
 }

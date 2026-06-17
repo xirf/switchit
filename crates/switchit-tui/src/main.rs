@@ -8,6 +8,7 @@ use std::{io, net::SocketAddr, path::PathBuf};
 use switchit_common::config::Config;
 
 mod app;
+mod chat;
 mod network;
 mod ui;
 mod utils;
